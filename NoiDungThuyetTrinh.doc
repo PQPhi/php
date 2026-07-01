@@ -1,0 +1,87 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>So sánh Responsive Design và Bootstrap</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6;">
+    <h1 style="color: #2c3e50;">So sánh Responsive Design (CSS Thuần) và Bootstrap</h1>
+    <p>Hai file <code>responsive_demo.html</code> và <code>bootstrap_demo.html</code> được thiết kế để có <strong>giao diện y hệt nhau</strong>:</p>
+    <ul>
+        <li>Có 1 header, 3 cột nội dung ở giữa, và 1 footer.</li>
+        <li>Khi thu nhỏ cửa sổ trình duyệt (giả lập điện thoại), 3 cột này sẽ tự động xếp chồng lên nhau.</li>
+    </ul>
+    <p>Dưới đây là nội dung so sánh chi tiết dùng cho bài thuyết trình:</p>
+    
+    <h2 style="color: #34495e;">1. Điểm giống nhau</h2>
+    <ul>
+        <li><strong>Mục đích:</strong> Cả 2 đều giúp trang web "thích nghi" (Responsive) trên nhiều kích thước màn hình khác nhau (Desktop, Tablet, Mobile).</li>
+        <li><strong>Kết quả:</strong> Trải nghiệm người dùng được tối ưu, giao diện không bị vỡ hoặc bị nhỏ xíu khi xem trên điện thoại.</li>
+    </ul>
+
+    <h2 style="color: #34495e;">2. Điểm khác nhau</h2>
+    <table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+        <tr style="background-color: #ecf0f1;">
+            <th>Tiêu chí</th>
+            <th>File CSS Thuần (Responsive Design)</th>
+            <th>File Bootstrap</th>
+        </tr>
+        <tr>
+            <td><strong>Cách làm</strong></td>
+            <td>Phải tự code CSS từ đầu. Tự chia cột bằng <code>Flexbox</code> và tự viết thẻ <code>@media</code> để bắt sự kiện màn hình thu nhỏ.</td>
+            <td>Không cần viết nhiều CSS. Chỉ cần nhúng thư viện và dùng các "từ khóa" (class) có sẵn như <code>row</code>, <code>col-md-4</code>.</td>
+        </tr>
+        <tr>
+            <td><strong>Tốc độ làm việc</strong></td>
+            <td>Chậm hơn, vì phải tự tính toán kích thước, khoảng cách thủ công.</td>
+            <td>Rất nhanh. Bootstrap đã tính toán sẵn hệ thống lưới (Grid 12 cột) chuẩn mực.</td>
+        </tr>
+        <tr>
+            <td><strong>Dung lượng web</strong></td>
+            <td>Web cực kỳ nhẹ vì chỉ có vài dòng code CSS của riêng bạn.</td>
+            <td>Phải tải thêm file thư viện của Bootstrap từ internet (hơi nặng hơn một chút).</td>
+        </tr>
+        <tr>
+            <td><strong>Tính ứng dụng</strong></td>
+            <td>Giúp người học hiểu sâu bản chất cốt lõi của HTML/CSS.</td>
+            <td>Được dùng rất nhiều trong thực tế doanh nghiệp để xây dựng web nhanh chóng.</td>
+        </tr>
+    </table>
+
+    <h2 style="color: #34495e;">💡 Mẹo khi demo cho giảng viên:</h2>
+    <p>Bạn hãy mở lần lượt 2 file trên trình duyệt, sau đó click chuột phải -> chọn <strong>Inspect (Kiểm tra)</strong> -> bật chế độ xem thiết bị di động, và chỉ cho giảng viên xem đoạn code sau:</p>
+
+    <p><strong>1. Mở file <code>responsive_demo.html</code>:</strong></p>
+    <ul>
+        <li>Chỉ vào dòng <code>@media (max-width: 768px)</code> và giải thích:</li>
+    </ul>
+    <blockquote style="border-left: 4px solid #ccc; margin-left: 20px; padding-left: 10px; font-style: italic; color: #555;">
+        "Đây là cách chúng ta phải tự bắt kích thước màn hình thủ công để thay đổi giao diện."
+    </blockquote>
+
+    <p><strong>2. Mở file <code>bootstrap_demo.html</code>:</strong></p>
+    <ul>
+        <li>Chỉ vào class <code>col-md-4</code> và giải thích:</li>
+    </ul>
+    <blockquote style="border-left: 4px solid #ccc; margin-left: 20px; padding-left: 10px; font-style: italic; color: #555;">
+        "Còn đây là Bootstrap, nó lo hết rồi, class này tự hiểu là trên máy tính chia 3 cột (4/12 phần), còn khi xuống điện thoại nó tự gộp lại thành 1 cột chiếm toàn màn hình."
+    </blockquote>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+
+    <h2 style="color: #34495e;">3. Giải thích thêm về một số Class Bootstrap đã dùng</h2>
+    <p>Trong file <code>bootstrap_demo.html</code>, chúng ta có dùng một số class có sẵn của Bootstrap để tạo giao diện nhanh:</p>
+    <ul>
+        <li><strong><code>col-md-4</code></strong>:
+            <ul>
+                <li><strong><code>col</code></strong> (Column): Khai báo đây là một cột.</li>
+                <li><strong><code>md</code></strong> (Medium): Kích hoạt giao diện chia cột khi màn hình từ mức trung bình trở lên (laptop, PC).</li>
+                <li><strong><code>4</code></strong>: Cột này sẽ chiếm <strong>4 phần</strong> trên tổng số 12 phần chiều ngang của trang web (tương đương 1/3 màn hình).</li>
+            </ul>
+        </li>
+        <li><strong><code>container</code></strong>: Tự động căn giữa nội dung và chừa lề 2 bên cho đẹp.</li>
+        <li><strong><code>row</code></strong>: Gom các cột lại thành một hàng ngang để hiển thị kề nhau.</li>
+        <li><strong><code>shadow-sm</code></strong>: Tự động tạo hiệu ứng đổ bóng mờ mờ cho khung chứa nội dung (card) mà không cần tự viết CSS <code>box-shadow</code>.</li>
+        <li><strong><code>my-4</code></strong>, <strong><code>mb-3</code></strong>: Tạo khoảng cách (margin) trên dưới mà không cần viết CSS <code>margin</code> thủ công (<code>my</code> = margin y-axis, <code>mb</code> = margin bottom).</li>
+    </ul>
+</body>
+</html>

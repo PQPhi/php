@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Responsive Bằng CSS Thuần</title>
+    <style>
+        /* CSS Cơ bản */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .header, .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Flexbox để làm cột */
+        .row {
+            display: flex;
+            flex-wrap: wrap; /* Cho phép rớt dòng */
+            margin: -10px; /* Bù trừ khoảng cách giữa các cột */
+        }
+
+        .col {
+            padding: 10px;
+            box-sizing: border-box;
+            width: 33.33%; /* Mặc định 3 cột trên Desktop */
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* ----------------------------------------- */
+        /* TRỌNG TÂM CỦA RESPONSIVE THUẦN NẰM Ở ĐÂY  */
+        /* ----------------------------------------- */
+
+        /* Nếu màn hình nhỏ hơn 768px (Điện thoại/Tablet nhỏ) */
+        @media (max-width: 768px) {
+            .col {
+                width: 100%; /* Mỗi cột chiếm toàn bộ chiều ngang -> Xếp chồng lên nhau */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Demo Responsive Design (CSS Thuần)</h1>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <h3>Cột 1</h3>
+                    <p>Nội dung đơn giản để demo.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <h3>Cột 2</h3>
+                    <p>Nội dung đơn giản để demo.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <h3>Cột 3</h3>
+                    <p>Nội dung đơn giản để demo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Phần Footer</p>
+    </div>
+
+</body>
+</html>
